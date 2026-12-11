@@ -558,6 +558,15 @@ Clojure 練習：https://4clojure.oxal.org/
 
 ---
 
+# 函數的命名原則
+
+* CAR = "Contents of the Address Register"
+* CDR = "Contents of the Decrement Register"
+* Function Name should describe **the purpose**.
+* mapcat vs flatMap
+
+---
+
 # S 表達式編輯 - formatting
 
 * 正確的 formatting
@@ -1082,7 +1091,7 @@ system-type 文件：'vm 結果為 'racket 或 'chez-scheme。程式碼已在 Ra
 | trapped-error 以外的錯誤（例如 fixnum 溢位） | 意義是 unspecified | 沒有義務：可以不產生執行檔；產生了，執行檔做什麼都可以 |
 | trapped-error | — | 必須產生執行檔，執行時回報錯誤：以 return code 255 結束 |
 
-為什麼要在意：放進 `tests/` 的測試程式，直譯器要能正常算出結果。像前面第 59 張的溢位程式，直譯器自己就報錯，你的 compiler 產生的程式怎麼跑都不算錯，這個測試就判斷不了對錯。
+為什麼要在意：放進 `tests/` 的測試程式，直譯器要能正常算出結果。像前面第 60 張的溢位程式，直譯器自己就報錯，你的 compiler 產生的程式怎麼跑都不算錯，這個測試就判斷不了對錯。
 
 ---
 
