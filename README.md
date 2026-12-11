@@ -26,7 +26,7 @@ EOC 為每個 intermediate language 都提供直譯器，用來驗證每個 pass
 
 | 週次 | 主題 | EOC 章節 | 講義 |
 | ---- | ---- | -------- | ---- |
-| 1 | 課程介紹、Preliminaries：AST、grammar、pattern matching、interpreter、partial evaluator | 1.1–1.6 | [md](class-01/class-01.md) · [pdf](class-01/class-01.pdf) |
+| 1 | 課程介紹、Preliminaries：AST、grammar、pattern matching、interpreter、partial evaluator | 1.1–1.6 | [md](class-01/class-01.md) |
 | 2 | LVar 與 x86Int：x86-64 組語基礎、pass pipeline 規劃 | 2.1–2.3 | |
 | 3 | 從 LVar 到 x86 的 passes：uniquify、remove complex operands、explicate control、select instructions、assign homes、patch instructions | 2.4–2.10 | |
 | 4 | Register allocation（一）：calling convention、liveness analysis、interference graph | 3.1–3.3 | |
