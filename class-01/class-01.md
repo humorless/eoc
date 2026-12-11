@@ -560,10 +560,10 @@ Clojure 練習：https://4clojure.oxal.org/
 
 # 函數的命名原則
 
-* CAR = "Contents of the Address Register"
-* CDR = "Contents of the Decrement Register"
-* Function Name should describe **the purpose**.
-* mapcat vs flatMap
+- CAR = "Contents of the Address Register"
+- CDR = "Contents of the Decrement Register"
+- Function Name should describe **the purpose**.
+- mapcat vs flatMap
 
 ---
 
@@ -574,7 +574,7 @@ Clojure 練習：https://4clojure.oxal.org/
   - 彩虹括弧
   - 括弧自動配對
 
-![h:300px](diagrams/rainbow.png)
+![h:240px](diagrams/rainbow.png)
 
 ---
 
