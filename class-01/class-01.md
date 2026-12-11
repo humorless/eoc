@@ -323,6 +323,42 @@ Scheme Workshop 2019 keynote　`youtube.com/watch?v=BcC3KScZ-yA`
 
 ---
 
+# 安裝 DrRacket
+
+1. 到 `racket-lang.org` 下載 **Racket（完整版）**，裝在自己的電腦上
+2. 安裝後開啟 **DrRacket**（不是 `racket` 指令列）
+3. 驗證：
+
+```racket
+#lang racket
+(display "hello, racket")
+```
+
+EoC 的程式都用 `#lang racket`，不需要另外裝方言。
+也可以用 VS Code + Magic Racket、Emacs + racket-mode；DrRacket 是零設定的選項。
+
+---
+
+# DrRacket 介面：兩個窗格
+
+```
+┌──────────────────────────────┐
+│  Definitions（上）           │  ← 你的程式檔，按 Run 才生效
+│  #lang racket                │
+│  (define (f x) (* x x))      │
+├──────────────────────────────┤
+│  Interactions（下）= REPL    │  ← 互動測試
+│  > (f 5)                     │
+│  25                          │
+└──────────────────────────────┘
+```
+
+**工作流程**：上面寫定義 → Run → 下面試 → 改 → 再 Run。
+
+> 接下來的 Racket 範例，都可以貼進 DrRacket 自己跑一次。
+
+---
+
 # 一切都是 s-expression
 
 **S-expression（符號運算式）只有兩種東西：**
@@ -1232,6 +1268,18 @@ tests/var_test_1.rkt   42
 
 ---
 
+# 開發環境：兩部分各做什麼
+
+| | 本機 Racket（DrRacket 或編輯器） | 課程 Docker image |
+|---|---|---|
+| 用途 | 寫程式、開 REPL 試東西、跑直譯器和各個 pass | 用 gcc 組譯 `.s`、連結 `runtime.c`、執行、評分 |
+| 為什麼 | 純 Racket，在哪個作業系統都能跑 | System V calling convention，只有 Linux x86-64 上才可靠 |
+| 什麼時候開始需要 | **第 1 週** | **第 2 週以後**（Ch2 開始產生 x86） |
+
+兩者不是二選一：平常在本機開發，評分以 Docker 的結果為準。
+
+---
+
 <style scoped>p, li { font-size: 24px; }</style>
 
 # 為什麼要用 Docker？
@@ -1256,17 +1304,18 @@ tests/var_test_1.rkt   42
 
 **本週要完成：**
 
-- [ ] 課程 Docker image（linux/amd64）能啟動，裡面的 `racket` 與 `gcc` 能執行。Windows、Apple Silicon Mac、x86-64 Linux 一律用 Docker，評分以 Docker 結果為準
-  <!-- TODO：補上課程 Docker image 名稱與啟動指令 -->
+- [ ] 在自己的電腦裝好 Racket，DrRacket 可開啟，`#lang racket` 可執行
+- [ ] 熟悉 DrRacket：在 Definitions 寫函式、按 Run、在 Interactions 試；把今天的 `interp_Lint` 與 `pe_Lint` 例子跑一次
 - [ ] clone 支援程式碼：`github.com/IUCompilerCourse/public-student-support-code`
 - [ ] 讀完 Ch1（pp. 1–11），Exercise 1.1 自己做一次
-- [ ] 在 Docker 裡跑一次課本 Figure 2.7，確認 exit code 是 42
 
 **下週（week 2）：Ch2.1–2.3**
 
 - LVar：加上變數與 `let`
 - x86Int 組語基礎
 - 規劃從 LVar 到 x86 的 pass
+- 課程 Docker image（linux/amd64）：公布名稱與啟動方式，在 Docker 裡跑一次 Figure 2.7，確認 exit code 是 42
+  <!-- TODO：補上課程 Docker image 名稱與啟動指令 -->
 
 ---
 
