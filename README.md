@@ -48,7 +48,6 @@ EOC 為每個 intermediate language 都提供直譯器，用來驗證每個 pass
 ```text
 class-NN/
 ├── class-NN.md     # Marp 原始檔
-├── class-NN.pdf    # 輸出的 PDF
 └── diagrams/       # 圖片與圖表
 ```
 
