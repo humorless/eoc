@@ -58,7 +58,7 @@ style: |
 
 <!--
 講者備註（不投影）
-第 1 堂：概念 14 個｜停下來想 2 處（投影片「龍書與 EoC…」「直譯器向 Racket 借了什麼？」）｜約 50 分鐘
+第 1 堂：概念 14 個｜停下來想 1 處（投影片「龍書與 EoC…」）｜約 50 分鐘
 第 2 堂：概念 13 個｜停下來想 5 處｜約 48 分鐘
 第 3 堂：概念 9 個｜停下來想 4 處｜約 43 分鐘
 -->
@@ -72,7 +72,7 @@ style: |
 
 <!--
 講者備註：概念 14 個（incremental approach、龍書與 EoC 的章節對照、nanopass、直譯器當 oracle；Lisp 初步 10 個）
-停下來想 3 處；估計 50 分鐘（Part A 約 30 分、Lisp 語言初步約 20 分）
+停下來想 2 處；估計 50 分鐘（Part A 約 30 分、Lisp 語言初步約 20 分）
 -->
 
 ---
@@ -198,19 +198,6 @@ EoC 把 parsing 交給支援程式碼，整學期的時間都花在 parsing 之�
 
 ---
 
-# 這套教法從哪裡來？
-
-課本 p. xiv（Acknowledgments）：
-
-| 人 | 貢獻 |
-|---|---|
-| Daniel Friedman | 把 compiler 切成很多小 pass；“the game”：用直譯器測每個 pass 產生的程式碼 |
-| Kent Dybvig | Chez Scheme 的實作者；長年教 IU 的 compiler 課 |
-| Dybvig、Sarkar、Andrew Keep | 做出支援 nanopass 的基礎建設 |
-| Abdulaziz Ghuloum | 發現「從前端教到後端」讓學生看不懂設計理由，提出 incremental approach |
-
----
-
 # “the game”：用直譯器測每個 pass
 
 ```
@@ -246,22 +233,6 @@ EoC 把 parsing 交給支援程式碼，整學期的時間都花在 parsing 之�
 講者備註：表中的 graph coloring、dataflow analysis、garbage collection、tuple、calling convention、tail call
 都會在對應週次教。今天口頭說一句「這些詞之後逐章教」即可，不逐一定義。
 -->
-
----
-
-# 直譯器向 Racket 借了什麼？
-
-以下是**我的解讀**，依據是 p. xi–xii 的章節摘要：
-
-| 直譯器裡直接交給 Racket 的事 | compiler 要自己做出來 | 章 |
-|---|---|---|
-| 變數查 environment | 決定變數放在暫存器還是 stack | 2–3 |
-| 巢狀運算式直接遞迴求值 | 攤平成一行一行的指令 | 2 |
-| `if` 直接選一邊執行 | 兩邊都產生程式碼，用跳躍接起來 | 4 |
-| 配置資料、回收記憶體 | heap 配置與 garbage collector | 6 |
-| 函式呼叫用 Racket 的呼叫堆疊 | stack frame 與 calling convention | 7 |
-
-**停下來想**：上學期的 `value-of` 裡，哪一行用到了上表的第一列？
 
 ---
 
