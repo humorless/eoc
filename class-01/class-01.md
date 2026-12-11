@@ -940,7 +940,7 @@ read-program 內部先用 Racket 的 read 讀檔，再呼叫 parse-program（uti
 
 <!--
 講者備註：概念 9 個（definitional interpreter、fixnum 與 bignum、fixnum 溢位、Racket BC 與 CS、unspecified vs trapped-error、read 的用途、compiler 正確性 (1.8)、partial evaluation、測試工具）
-停下來想 4 處（-22、fixnum 實測、read、(+ 1 (+ (read) 1))）；估計 43 分鐘，餘裕留給 Docker 環境的現場問題
+停下來想 4 處（-22、fixnum 實測、read、(+ 1 (+ (read) 1))）；估計 43 分鐘，餘裕留給 Racket／DrRacket 安裝的現場問題
 -->
 
 ---
@@ -1272,29 +1272,11 @@ tests/var_test_1.rkt   42
 
 | | 本機 Racket（DrRacket 或編輯器） | 課程 Docker image |
 |---|---|---|
-| 用途 | 寫程式、開 REPL 試東西、跑直譯器和各個 pass | 用 gcc 組譯 `.s`、連結 `runtime.c`、執行、評分 |
-| 為什麼 | 純 Racket，在哪個作業系統都能跑 | System V calling convention，只有 Linux x86-64 上才可靠 |
+| 用途 | 寫程式、開 REPL 試東西、跑直譯器和各個 pass | 組譯、連結並執行你產生的 x86 程式；評分 |
+| 為什麼 | 純 Racket，在哪個作業系統都能跑 | 產生的 x86 程式在 Linux x86-64 上才可靠（原因第 2 週說明） |
 | 什麼時候開始需要 | **第 1 週** | **第 2 週以後**（Ch2 開始產生 x86） |
 
 兩者不是二選一：平常在本機開發，評分以 Docker 的結果為準。
-
----
-
-<style scoped>p, li { font-size: 24px; }</style>
-
-# 為什麼要用 Docker？
-
-課本 p. xiii：
-
-- 產生的組語依循 **System V calling convention**，在 Linux 或 macOS（Intel）上用 gcc 編譯時，能和 C 寫的 runtime 一起運作
-- Windows 上的 gcc 用 Microsoft x64 calling convention，**不相容**；課本建議用 Linux 虛擬機
-
-| 名詞 | 意思 |
-|---|---|
-| runtime | 支援程式碼裡的 `runtime.c`。例：x86 沒有 `read` 指令，你的 compiler 會改成呼叫裡面的 `read_int`（p. 31） |
-| calling convention | 呼叫函式時的約定：參數放哪幾個暫存器、回傳值放哪裡（`rax`，p. 31）、哪些暫存器由誰保存 |
-
-你產生的組語要呼叫 gcc 編出來的 `read_int`，雙方的約定必須一致；Windows 上的 gcc 用的是另一套。
 
 ---
 
@@ -1314,6 +1296,7 @@ tests/var_test_1.rkt   42
 - LVar：加上變數與 `let`
 - x86Int 組語基礎
 - 規劃從 LVar 到 x86 的 pass
+- 為什麼要用 Docker：C 寫的 runtime 與 calling convention
 - 課程 Docker image（linux/amd64）：公布名稱與啟動方式，在 Docker 裡跑一次 Figure 2.7，確認 exit code 是 42
   <!-- TODO：補上課程 Docker image 名稱與啟動指令 -->
 
